@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About | Nanal Jewels</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ---------- BASE STYLES (preserved from original) ---------- */
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: #0b0b0b;
+    color: #fff;
+}
+
+/* Navbar - unchanged */
+.navbar {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 100;
+    box-sizing: border-box;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    letter-spacing: 2px;
+}
+
+/* Hero - completely unchanged (preserved original styling) */
+.about-hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: url('/assets/new-images/b-1-new.jpg') center/cover;
+}
+
+.about-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 60px;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.about-hero p {
+    margin-top: 10px;
+    opacity: 0.7;
+}
+
+/* Section container - keep original spacing */
+.section {
+    padding: 100px 10%;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.section p {
+    line-height: 1.8;
+    color: #ccc;
+}
+
+/* Image styling */
+.section img {
+    width: 100%;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+/* Highlight color */
+.highlight {
+    color: #c0a660;
+}
+
+/* Footer - preserved original style */
+.footer {
+    text-align: center;
+    padding: 40px;
+    border-top: 1px solid #222;
+    font-size: 14px;
+    color: #aaa;
+}
+
+/* Responsive - preserved */
+@media(max-width: 768px){
+    .grid {
+        grid-template-columns: 1fr;
+    }
+    .about-hero h1 {
+        font-size: 40px;
+    }
+    .section {
+        padding: 60px 6%;
+    }
+}
+
+/* ---------- NEW ADDITIONAL STYLES for new content (preserving original aesthetic) ---------- */
+/* Philosophy cards - elegant matching the brand */
+.philosophy-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 40px;
+    justify-content: space-between;
+}
+
+.phil-card {
+    background: rgba(20, 20, 20, 0.6);
+    backdrop-filter: blur(2px);
+    padding: 32px 28px;
+    border-radius: 16px;
+    flex: 1;
+    min-width: 200px;
+    border: 1px solid rgba(192, 166, 96, 0.25);
+    transition: all 0.3s ease;
+}
+
+.phil-card:hover {
+    border-color: #c0a660;
+    transform: translateY(-5px);
+    background: rgba(30, 30, 30, 0.8);
+}
+
+.phil-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    margin-bottom: 12px;
+    color: #fff;
+}
+
+.phil-card p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 0;
+    color: #bbb;
+}
+
+.emoji-bullet {
+    font-size: 22px;
+    display: inline-block;
+    margin-right: 12px;
+    vertical-align: middle;
+}
+
+/* Collections grid */
+.collections-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 28px;
+    margin-top: 40px;
+}
+
+.collection-item {
+    background: #111;
+    padding: 28px 20px;
+    border-radius: 20px;
+    text-align: center;
+    border-bottom: 2px solid #c0a660;
+    transition: all 0.2s;
+}
+
+.collection-item h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin: 12px 0 8px;
+}
+
+.collection-item p {
+    font-size: 14px;
+    margin-bottom: 0;
+    color: #aaa;
+}
+
+/* Why choose list styling */
+.why-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+.why-list li {
+    margin-bottom: 16px;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ddd;
+}
+
+.check-icon {
+    color: #c0a660;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Promise box */
+.promise-box {
+    background: linear-gradient(135deg, #0f0f0f 0%, #121212 100%);
+    padding: 50px 40px;
+    border-radius: 24px;
+    text-align: center;
+    margin-top: 20px;
+    border: 1px solid rgba(192, 166, 96, 0.3);
+}
+
+.promise-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    margin-bottom: 16px;
+}
+
+/* Button - matching original CTA style but refined */
+.btn-appointment {
+    padding: 15px 30px;
+    background: #c0a660;
+    border: none;
+    color: #000;
+    cursor: pointer;
+    margin-top: 28px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    border-radius: 4px;
+    transition: all 0.25s ease;
+}
+
+.btn-appointment:hover {
+    background: #d4af6e;
+    transform: translateY(-2px);
+}
+
+/* Timeline removed — replaced with new content, but keeping any needed spacing */
+hr {
+    border-color: #2a2a2a;
+    margin: 30px 0;
+}
+
+/* image placeholder fallback (using unsplash high-end jewelry images to maintain visual elegance since original assets may not exist) */
+.fallback-img {
+    object-fit: cover;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar (unchanged) -->
+<div class="navbar">
+    <div class="logo">NANAL</div>
+</div>
+
+<!-- Hero Section: COMPLETELY UNCHANGED as requested -->
+<section class="about-hero">
+    <div>
+        <h1>About <span class="highlight">Nanal</span></h1>
+        <p>A legacy of elegance, craftsmanship and timeless luxury</p>
+    </div>
+</section>
+
+<!-- ========== NEW ABOUT US CONTENT (replacing all old sections) ========== -->
+
+<!-- Section 1: About Us - core belief & introduction -->
+<section class="section">
+    <div class="grid">
+        <div>
+            <h2>About Us</h2>
+            <p>At Nanal Jewels, we believe that jewelry is more than just an accessory—it is a reflection of individuality, emotion, and timeless elegance.</p>
+            <p>Rooted in a passion for fine craftsmanship and modern design, we create exquisite pieces that celebrate life’s most meaningful moments. From everyday elegance to statement creations, each design is thoughtfully curated to blend tradition with contemporary style.</p>
+        </div>
+        <div>
+            <img src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Elegant Nanal jewelry" class="fallback-img">
+        </div>
+    </div>
+</section>
+
+<!-- Section 2: Our Story -->
+<section class="section">
+    <div class="grid">
+        <div>
+            <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Our Story craftsmanship">
+        </div>
+        <div>
+            <h2>Our Story</h2>
+            <p>Nanal Jewels was born from a vision to redefine luxury—making it not only beautiful but also meaningful and accessible. Inspired by the rich heritage of jewelry artistry and evolving fashion trends, we strive to craft pieces that resonate with today’s generation while honoring timeless traditions.</p>
+            <p>Every creation tells a story—of love, celebration, and personal expression.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Section 3: Our Craftsmanship (with bullet points) -->
+<section class="section">
+    <div class="grid">
+        <div>
+            <h2>Our Craftsmanship</h2>
+            <p>Our jewelry is crafted with precision and care by skilled artisans who bring years of expertise to every piece. We focus on:</p>
+            <ul style="color: #ccc; line-height: 1.8; margin-top: 15px; padding-left: 20px;">
+                <li>Premium-quality materials</li>
+                <li>Intricate detailing and finishing</li>
+                <li>Timeless yet modern designs</li>
+            </ul>
+            <p style="margin-top: 20px;">Each product undergoes strict quality checks to ensure it meets our standards of excellence, durability, and brilliance.</p>
+        </div>
+        <div>
+            <img src="https://images.unsplash.com/photo-1589128777073-263566ae5e4d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Artisan handcrafting">
+        </div>
+    </div>
+</section>
+
+<!-- Section 4: Our Philosophy (three core values with emoji) -->
+<section class="section">
+    <h2 style="text-align: left;">Our Philosophy</h2>
+    <p style="margin-bottom: 30px;">At Nanal Jewels, we are guided by three core values:</p>
+    <div class="philosophy-grid">
+        <div class="phil-card">
+            <h3>✨ Elegance</h3>
+            <p>Designs that never go out of style</p>
+        </div>
+        <div class="phil-card">
+            <h3>✨ Quality</h3>
+            <p>Superior craftsmanship and materials</p>
+        </div>
+        <div class="phil-card">
+            <h3>✨ Trust</h3>
+            <p>Transparency and customer satisfaction at every step</p>
+        </div>
+    </div>
+    <p style="margin-top: 45px; font-size: 1.05rem;">We aim to create jewelry that not only enhances your style but also becomes a cherished part of your journey.</p>
+</section>
+
+<!-- Section 5: Our Collections -->
+<section class="section">
+    <h2>Our Collections</h2>
+    <p>Our collections are thoughtfully designed to suit every occasion—whether it's a celebration, a milestone, or a simple everyday moment. From delicate minimal pieces to bold statement designs, we offer something for every personality and style.</p>
+    <div class="collections-grid">
+        <div class="collection-item">
+            <span style="font-size: 32px;">✨</span>
+            <h4>Everyday Elegance</h4>
+            <p>Minimalist & timeless</p>
+        </div>
+        <div class="collection-item">
+            <span style="font-size: 32px;">💎</span>
+            <h4>Celebration Icons</h4>
+            <p>Bold statement pieces</p>
+        </div>
+        <div class="collection-item">
+            <span style="font-size: 32px;">🌸</span>
+            <h4>Milestone Moments</h4>
+            <p>Anniversary & bridal</p>
+        </div>
+        <div class="collection-item">
+            <span style="font-size: 32px;">🌟</span>
+            <h4>Modern Heirlooms</h4>
+            <p>Contemporary with soul</p>
+        </div>
+    </div>
+</section>
+
+<!-- Section 6: Why Choose Nanal Jewels -->
+<section class="section">
+    <div class="grid">
+        <div>
+            <h2>Why Choose Nanal Jewels?</h2>
+            <ul class="why-list">
+                <li><span class="check-icon">✓</span> Timeless and trend-forward designs</li>
+                <li><span class="check-icon">✓</span> High-quality craftsmanship</li>
+                <li><span class="check-icon">✓</span> Customer-first approach</li>
+                <li><span class="check-icon">✓</span> Jewelry that celebrates every moment</li>
+            </ul>
+        </div>
+        <div>
+            <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Luxury Nanal jewels">
+        </div>
+    </div>
+</section>
+
+<!-- Section 7: Our Promise & Signature line -->
+<section class="section">
+    <div class="promise-box">
+        <h3>Our Promise</h3>
+        <p style="max-width: 800px; margin: 0 auto; font-size: 1.05rem;">We are committed to delivering jewelry that you will treasure for years to come. At Nanal Jewels, every piece is created with care, passion, and a deep understanding of what makes jewelry truly special.</p>
+        <div style="margin: 35px 0 15px;">
+            <span style="font-family: 'Playfair Display', serif; font-size: 24px; color: #c0a660;">Nanal Jewels — Where Every Piece Tells Your Story.</span>
+        </div>
+        <!-- Appointment button (CTA preserved, style consistent with original but enhanced) -->
+        <button class="btn-appointment" id="requestAppointmentBtn">Request Appointment</button>
+    </div>
+</section>
+
+<!-- Footer (unchanged) -->
+<div class="footer">
+    © 2026 Nanal Jewels. All rights reserved.
+</div>
+
+<!-- Simple JavaScript for appointment button (preserves original interactivity) -->
+<script>
+    const btn = document.getElementById('requestAppointmentBtn');
+    if(btn) {
+        btn.addEventListener('click', function() {
+            alert("Thank you for your interest. Our team will contact you to schedule an exclusive appointment.");
+        });
+    }
+</script>
+</body>
+</html>
